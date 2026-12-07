@@ -6,4 +6,4 @@
     dest: /etc/fail2ban/jail.d/mysql.conf
     mode: '0644'
   become: true
-  notify: Restart_fail2ban
+  notify: mysql_fail2ban_restart

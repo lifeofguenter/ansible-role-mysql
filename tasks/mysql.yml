@@ -34,7 +34,7 @@
     src: custom.cnf
     dest: /etc/mysql/conf.d/custom.cnf
     mode: '0644'
-  notify: Restart_mysql
+  notify: mysql_restart
   become: true
 
 - name: Install mysql packages
@@ -46,13 +46,12 @@
     state: present
     update_cache: true
     cache_valid_time: 3600
+  notify: mysql_restart
   become: true
 
-- name: Ensure mysql is running
-  ansible.builtin.systemd:
-    name: mysql
-    state: started
-  become: true
+# The admin user and the databases need the server up with custom.cnf.
+- name: Run the handlers
+  ansible.builtin.meta: flush_handlers
 
 - name: Create admin user
   community.mysql.mysql_user:
@@ -87,4 +86,4 @@
     - bind-address
   become: true
   when: mysqld_cnf.stat.exists
-  notify: Restart_mysql
+  notify: mysql_restart

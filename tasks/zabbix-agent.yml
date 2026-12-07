@@ -25,7 +25,7 @@
     owner: zabbix
     group: zabbix
   become: true
-  notify: Mysql_restart_zabbix_agent
+  notify: mysql_zabbix_agent_restart
 
 - name: Fix error-log dir perms
   ansible.builtin.file:
@@ -36,7 +36,7 @@
   with_items:
     - /var/log/mysql
   become: true
-  notify: Mysql_restart_zabbix_agent
+  notify: mysql_zabbix_agent_restart
 
 - name: Fix error-log file perms
   ansible.builtin.file:
@@ -47,4 +47,4 @@
   with_items:
     - /var/log/mysql/error.log
   become: true
-  notify: Mysql_restart_zabbix_agent
+  notify: mysql_zabbix_agent_restart
