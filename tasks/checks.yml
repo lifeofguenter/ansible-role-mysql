@@ -1,0 +1,19 @@
+---
+
+- name: Check if munin-node is installed
+  ansible.builtin.command: dpkg -L munin-node
+  register: mysql_munin_node_check
+  changed_when: false
+  failed_when: "'command not found' in mysql_munin_node_check.stderr"
+
+- name: Check if fail2ban is installed
+  ansible.builtin.command: dpkg -L fail2ban
+  register: mysql_fail2ban_check
+  changed_when: false
+  failed_when: "'command not found' in mysql_fail2ban_check.stderr"
+
+- name: Check if zabbix-agent is installed
+  ansible.builtin.command: dpkg -L zabbix-agent
+  register: mysql_zabbix_agent_check
+  changed_when: false
+  failed_when: "'command not found' in mysql_zabbix_agent_check.stderr"

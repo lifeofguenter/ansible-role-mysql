@@ -3,6 +3,7 @@
 - name: Reload_systemd
   ansible.builtin.systemd:
     daemon_reload: true
+  listen: mysql_daemon_reload
   become: true
 
 - name: Restart_mysql
@@ -10,22 +11,26 @@
     name: mysql
     state: restarted
     enabled: true
+  listen: mysql_restart
   become: true
 
 - name: Restart_munin_node
   ansible.builtin.systemd:
     name: munin-node
     state: restarted
+  listen: mysql_munin_node_restart
   become: true
 
 - name: Restart_fail2ban
   ansible.builtin.systemd:
     name: fail2ban
     state: restarted
+  listen: mysql_fail2ban_restart
   become: true
 
 - name: Mysql_restart_zabbix_agent
   ansible.builtin.systemd:
     name: zabbix-agent
     state: restarted
+  listen: mysql_zabbix_agent_restart
   become: true
