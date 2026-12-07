@@ -1,8 +1,7 @@
 ---
 
-# TODO:
-# caching_sha2_password >= 8.4
-# mysql_native_password < 8.4
+- name: Import checks.yml
+  ansible.builtin.import_tasks: checks.yml
 
 - name: Import mysql.yml
   ansible.builtin.import_tasks: mysql.yml
@@ -10,40 +9,22 @@
 - name: Import systemd.yml
   ansible.builtin.import_tasks: systemd.yml
 
-- name: Check if munin-node is installed
-  ansible.builtin.command: dpkg -L munin-node
-  register: dpkg_munin_node_check
-  changed_when: false
-  failed_when: "'command not found' in dpkg_munin_node_check.stderr"
+- name: Import munin-plugin.yml
+  ansible.builtin.import_tasks: munin-plugin.yml
+  when: mysql_munin_node_check.rc == 0
 
-- name: Include munin-plugin.yml
-  ansible.builtin.include_tasks: munin-plugin.yml
-  when: dpkg_munin_node_check.rc == 0
+- name: Import fail2ban-jail.yml
+  ansible.builtin.import_tasks: fail2ban-jail.yml
+  when: mysql_fail2ban_check.rc == 0
 
-- name: Check if fail2ban is installed
-  ansible.builtin.command: dpkg -L fail2ban
-  register: dpkg_fail2ban_check
-  changed_when: false
-  failed_when: "'command not found' in dpkg_fail2ban_check.stderr"
+- name: Import zabbix-agent.yml
+  ansible.builtin.import_tasks: zabbix-agent.yml
+  when: mysql_zabbix_agent_check.rc == 0
 
-- name: Include fail2ban-jail.yml
-  ansible.builtin.include_tasks: fail2ban-jail.yml
-  when: dpkg_fail2ban_check.rc == 0
-
-- name: Check if zabbix-agent is installed
-  ansible.builtin.command: dpkg -L zabbix-agent
-  register: dpkg_zabbix_agent_check
-  changed_when: false
-  failed_when: "'command not found' in dpkg_zabbix_agent_check.stderr"
-
-- name: Include zabbix-agent.yml
-  ansible.builtin.include_tasks: zabbix-agent.yml
-  when: dpkg_zabbix_agent_check.rc == 0
-
-# run this as last as it relies on set_facts from zabbix-agent
+# after zabbix-agent.yml, which sets mysql_log_group
 - name: Import logrotate.yml
   ansible.builtin.import_tasks: logrotate.yml
 
-- name: Include database.yml
-  ansible.builtin.include_tasks: databases.yml
-  when: mysql_databases is defined and mysql_databases | length > 0
+- name: Import databases.yml
+  ansible.builtin.import_tasks: databases.yml
+  when: mysql_databases | length > 0

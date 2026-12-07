@@ -5,7 +5,7 @@
     port: 3306
 
 - name: Wait for mysql to be ready
-  community.mysql.mysql_query:
+  ansible.mysql.mysql_query:
     query: SELECT VERSION()
     login_unix_socket: /var/run/mysqld/mysqld.sock
   register: _mysql_tmp_select_version
@@ -15,7 +15,7 @@
   become: true
 
 - name: Create databases
-  community.mysql.mysql_db:
+  ansible.mysql.mysql_db:
     name: "{{ mysql_databases }}"
     login_unix_socket: /var/run/mysqld/mysqld.sock
   become: true

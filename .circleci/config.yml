@@ -25,10 +25,10 @@ jobs:
 
       - checkout
 
-      - run: ansible-lint
-
       # dependencies
-      - run: ansible-galaxy collection install community.mysql:==5.0.2 ansible.mysql:==5.2.1
+      - run: ansible-galaxy collection install ansible.mysql:==5.2.1
+
+      - run: ansible-lint
 
       - run: ansible-playbook tests/test.yml -i tests/inventory --connection=local
 

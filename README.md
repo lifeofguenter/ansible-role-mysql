@@ -12,7 +12,7 @@ In your `requirements.yml`:
 
 ```yaml
 collections:
-  - name: community.mysql
+  - name: ansible.mysql
 ```
 
 ## Role Variables
@@ -29,7 +29,7 @@ mysql_charset: utf8mb4
 mysql_collation: "{{ mysql_charset }}_0900_ai_ci"
 #mysql_collation: "{{ mysql_charset }}_unicode_520_ci"
 
-mysql_innodb_buffer_pool_size: "{{ (ansible_memtotal_mb * 0.5) | round | int }}M"
+mysql_innodb_buffer_pool_size: "{{ (ansible_facts['memtotal_mb'] * 0.5) | round | int }}M"
 mysql_innodb_log_file_size: "128M"
 # mysql_innodb_ddl_buffer_size: 256M  (8.0.27 on; the server's own 1M when unset)
 
